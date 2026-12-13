@@ -1,6 +1,6 @@
 # Workflow: fund / claim launchpad markets
 
-Fund a Precog upcoming market, then claim investment or incentive after deploy. Backend: `https://service.precog.markets/api/v1`. Key resolves like the CLI: `--key-file` > `PRECOG_PRIVATE_KEY` > `forecast_config.toml [precog]`. RPC resolves `--rpc` > `BASE_RPC` / `ARBITRUM_RPC` > `[precog] base_rpc` / `arbitrum_rpc`. Never echo keys. Needs `pip install web3 eth-account`. Diagnostics go to stderr via logging; stdout carries only result JSON. Run the scripts from the skill directory (the `scripts` folder next to `SKILL.md`).
+Fund a Precog upcoming market, then claim investment or incentive after deploy. Backend: `https://service.precog.markets/api/v1`. Key resolves like the CLI: `--key-file` > `PRECOG_PRIVATE_KEY` > `forecast_config.toml [precog]`. RPC resolves `--rpc` > `MAINNET_RPC` / `BASE_RPC` / `ARBITRUM_RPC` > `[precog] mainnet_rpc` / `base_rpc` / `arbitrum_rpc`. Never echo keys. Needs `pip install web3 eth-account`. Diagnostics go to stderr via logging; stdout carries only result JSON. Run the scripts from the skill directory (the `scripts` folder next to `SKILL.md`).
 
 Multitoken note: each market has ONE funding collateral, but the incentive can be a different token on a different chain. The fund script prints both (`collateral_symbol` + `incentive_collateral_symbol`/`incentive_chain_id`) — verify before funding.
 

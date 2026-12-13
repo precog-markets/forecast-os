@@ -23,9 +23,10 @@ class LaunchpadService:
     precog_creator = '0x5D45B7d8e517eF6b7085175ed395D9c8562b952f'  # Address that has market funds
     precog_master_map = {
         # (chain_id, precog_master_address)
-        8453: '0x00000000000c109080dfa976923384b97165a57a',    # PrecogMasterV8
-        84532: '0x61ec71F1Fd37ecc20d695E83F3D68e82bEfe8443',   # PrecogMasterV8
-        42161: '0x0000000000990400E12543B7f400136e8672E2F0',   # PrecogMasterV8
+        8453: '0x00000000000c109080dfa976923384b97165a57a',    # PrecogMasterV8 (deployed block: 42_999_625)
+        84532: '0x61ec71F1Fd37ecc20d695E83F3D68e82bEfe8443',   # PrecogMasterV8 (deployed block: 38_177_272)
+        42161: '0x0000000000990400E12543B7f400136e8672E2F0',   # PrecogMasterV8 (deployed block: 470_028_195)
+        1: '0x00000000007b252D8e610b253A5EC1B4D51A49d5',       # PrecogMasterV8M (deployed block: 26_608_463)
     }
     transfer_topic = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'  # ERC20 Transfer event
     fund_tolerance = 0.00001
@@ -286,20 +287,25 @@ class LaunchpadService:
         chain = int(chain)
 
         # Case: environment variable per chain family
-        env_var = "BASE_RPC" if chain in (8453, 84532) else "ARBITRUM_RPC"
+        chain_rpc_config = {
+            1: ("MAINNET_RPC", "mainnet_rpc"),
+            8453: ("BASE_RPC", "base_rpc"),
+            84532: ("BASE_RPC", "base_rpc"),
+            42161: ("ARBITRUM_RPC", "arbitrum_rpc"),
+        }
+        env_var, cfg_key = chain_rpc_config.get(chain, ("ARBITRUM_RPC", "arbitrum_rpc"))
         rpc = (os.environ.get(env_var) or "").strip()
 
-        # Case: forecast config file ([precog] base_rpc / arbitrum_rpc)
+        # Case: forecast config file ([precog] mainnet_rpc / base_rpc / arbitrum_rpc)
         if not rpc:
             cfg_path = config or os.environ.get("FORECAST_CONFIG") or "./forecast_config.toml"
             precog = LaunchpadService.load_config(cfg_path).get("precog", {})
-            cfg_key = "base_rpc" if chain in (8453, 84532) else "arbitrum_rpc"
             rpc = str(precog.get(cfg_key) or "").strip()
 
         # Check that an RPC url was found somewhere
         if not rpc:
             raise RuntimeError(f"no RPC for chain {chain}: pass --rpc, set {env_var}, "
-                               "or add [precog] base_rpc/arbitrum_rpc to forecast_config.toml.")
+                               f"or add [precog] {cfg_key} to forecast_config.toml.")
         return rpc
 
     @staticmethod
