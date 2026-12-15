@@ -22,7 +22,7 @@ Hard rules (validator fails, CLI preview never runs):
 
 Required fields: `question`, `resolution_criteria`, `image_url`, `category`, `outcomes`, `end_timestamp`, `collateral_address`.
 
-Optional: `start_timestamp` (defaults to now). Optional CLI flag: `--chain base|arbitrum`.
+Optional: `start_timestamp` (defaults to now). Optional CLI flag: `--chain base|arbitrum|ethereum`.
 
 Launchpad rules (CLI outer bounds; safe rails above are stricter):
 
