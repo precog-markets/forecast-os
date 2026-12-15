@@ -1,6 +1,6 @@
 {
   "skill": "2.0.5",
-  "cli": "1.1.0",
+  "cli": "1.2.0",
   "cli_repo": "precog-markets/forecast-os",
   "critical": false
 }
