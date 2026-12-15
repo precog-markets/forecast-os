@@ -59,7 +59,7 @@ On Precog, `--buy-size` requires `--price-limit`. `--buy-shares` + `--spend-limi
 
 | Command | Purpose | Notable options |
 | --- | --- | --- |
-| `create market` | Preview or create | `--spec <yaml\|json>` (required), `--chain base\|arbitrum`, `--confirm` |
+| `create market` | Preview or create | `--spec <yaml\|json>` (required), `--chain base\|arbitrum\|ethereum`, `--confirm` |
 | `create status <creation_ref>` | Creation request state | |
 
 Required spec fields and Launchpad validation live in [create-precog-market.md](../workflows/create-precog-market.md).
